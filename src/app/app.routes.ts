@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { CategoriasComponent } from './categorias/categorias.component';
 import { LoginComponent } from './login/login.component';
+import { RegistroComponent } from './register/register.component';
 
 export const routes: Routes = [
   {
@@ -69,6 +70,10 @@ export const routes: Routes = [
     title: 'Asistente IA · OficioCR',
     loadComponent: () =>
       import('./pages/asistente.component').then(m => m.AsistenteComponent)
+  },
+  {
+    path: 'registro',
+    component: RegistroComponent
   },
   {
     path: '**',
