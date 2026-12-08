@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+import { Injectable } from '@angular/core';
 import { LoginRequest } from '../interfaces/login-request';
 import { LoginResponse } from '../interfaces/LoginResponse';
 
@@ -16,17 +16,22 @@ export class AuthService {
             },
             body: JSON.stringify(datos)
         });
-        
-        if(!respuesta.ok) {
+
+        if (!respuesta.ok) {
             throw new Error(String(respuesta.status));
         }
         return await respuesta.json();
     }
 
     async registrar(datos: {
+        nombre: string;
         correo: string;
+        telefono: string;
         password: string;
-    }): Promise<void>{
+        rol_id: number;
+        activo: boolean;
+    }): Promise<void> {
+
         const respuesta = await fetch(`${this.url}/register`, {
             method: 'POST',
             headers: {
@@ -34,8 +39,10 @@ export class AuthService {
             },
             body: JSON.stringify(datos)
         });
-        if(!respuesta.ok) {
-            throw new Error(String(respuesta.status));
+
+        if (!respuesta.ok) {
+            const error = await respuesta.text();
+            throw new Error(error || String(respuesta.status));
         }
     }
 }
