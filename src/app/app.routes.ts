@@ -2,6 +2,9 @@ import { Routes } from '@angular/router';
 import { CategoriasComponent } from './categorias/categorias.component';
 import { LoginComponent } from './login/login.component';
 import { RegistroComponent } from './register/register.component';
+import { ServiciosComponent } from './trabajador/servicios/servicios.component';
+import { SolicitudesComponent } from './trabajador/solicitudes/solicitudes.component';
+import { SolicitudesClienteComponent } from './cliente/solicitudes/SolicitudesCliente.component';
 
 export const routes: Routes = [
   {
@@ -36,12 +39,6 @@ export const routes: Routes = [
     component: CategoriasComponent
   },
   {
-    path: 'buscar',
-    title: 'Buscar servicios · OficioCR',
-    loadComponent: () =>
-      import('./pages/buscar.component').then(m => m.BuscarComponent)
-  },
-  {
     path: 'trabajador/:id',
     title: 'Perfil · OficioCR',
     loadComponent: () =>
@@ -52,12 +49,6 @@ export const routes: Routes = [
     title: 'Mensajes · OficioCR',
     loadComponent: () =>
       import('./pages/mensajes.component').then(m => m.MensajesComponent)
-  },
-  {
-    path: 'solicitud',
-    title: 'Mi solicitud · OficioCR',
-    loadComponent: () =>
-      import('./pages/solicitud.component').then(m => m.SolicitudComponent)
   },
   {
     path: 'pagos',
@@ -74,6 +65,18 @@ export const routes: Routes = [
   {
     path: 'registro',
     component: RegistroComponent
+  },
+  {
+    path: 'servicios',
+    component: ServiciosComponent
+  },
+  {
+    path: 'solicitudes',
+    component: SolicitudesComponent
+  },
+  {
+    path: 'solicitudCliente',
+    component: SolicitudesClienteComponent
   },
   {
     path: '**',
