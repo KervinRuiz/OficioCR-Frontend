@@ -1,4 +1,5 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import {
   NavigationEnd,
   Router,
@@ -11,11 +12,13 @@ import { filter, forkJoin } from 'rxjs';
 import { SesionService } from './services/sesion.service';
 import { NotificacionService } from './services/notificacion.service';
 import { Notificacion } from './interfaces/notificacion';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     @if (mostrarNavbar()) {
       <header class="top">
@@ -94,6 +97,12 @@ import { Notificacion } from './interfaces/notificacion';
             {{ oscuro() ? '☀' : '☾' }}
           </button>
         </div>
+        <button
+          class="icon"
+          (click)="alternar()"
+          [attr.aria-label]="oscuro() ? 'Usar modo claro' : 'Usar modo oscuro'">
+          {{ oscuro() ? '☀' : '☾' }}
+        </button>
       </header>
     }
 
@@ -113,6 +122,9 @@ import { Notificacion } from './interfaces/notificacion';
       position: sticky;
       top: 0;
       z-index: 100;
+      padding: 16px 5%;
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
     }
 
     .logo {
@@ -279,6 +291,39 @@ export class AppComponent implements OnInit {
   notificaciones = signal<Notificacion[]>([]);
   cantidadNoLeidas = signal(0);
   cargando = signal(false);
+      color: #0D47A1;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #FF9800;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #475569;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a.on {
+      color: #0D47A1;
+    }
+
+    .icon {
+      border: none;
+      background: transparent;
+      font-size: 22px;
+      cursor: pointer;
+    }
+  `]
+})
+export class AppComponent {
+  mostrarNavbar = signal(true);
 
   links = [
     { ruta: '/', texto: 'Inicio' },
@@ -390,6 +435,17 @@ export class AppComponent implements OnInit {
   alternar(): void {
     this.oscuro.update(valor => !valor);
     localStorage.setItem('tema', this.oscuro() ? 'oscuro' : 'claro');
+      });
+  }
+
+  alternar(): void {
+    this.oscuro.update(valor => !valor);
+
+    localStorage.setItem(
+      'tema',
+      this.oscuro() ? 'oscuro' : 'claro'
+    );
+
     this.aplicar();
   }
 
@@ -412,4 +468,5 @@ export class AppComponent implements OnInit {
       )
     );
   }
+}
 }

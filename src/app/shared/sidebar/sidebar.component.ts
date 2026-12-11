@@ -32,6 +32,7 @@ export class SidebarComponent {
           { nombre: 'Inicio', icono: '🏠', ruta: '/admin' },
           { nombre: 'Categorías', icono: '📁', ruta: '/categorias' },
           { nombre: 'Servicios', icono: '🛠️', ruta: '/buscar' },
+          { nombre: 'Mis solicitudes', icono: '📁', ruta: '/solicitudCliente'},
           { nombre: 'Mensajes', icono: '💬', ruta: '/mensajes' }
         ];
 
@@ -40,6 +41,8 @@ export class SidebarComponent {
           { nombre: 'Inicio', icono: '🏠', ruta: '/trabajador' },
           { nombre: 'Mis servicios', icono: '🛠️', ruta: '/buscar' },
           { nombre: 'Solicitudes', icono: '📋', ruta: '/solicitud' },
+          { nombre: 'Mis servicios', icono: '🛠️', ruta: '/servicios' },
+          { nombre: 'Solicitudes', icono: '📋', ruta: '/solicitudes' },
           { nombre: 'Mensajes', icono: '💬', ruta: '/mensajes' }
         ];
 
@@ -48,6 +51,8 @@ export class SidebarComponent {
           { nombre: 'Inicio', icono: '🏠', ruta: '/cliente' },
           { nombre: 'Buscar servicios', icono: '🔎', ruta: '/buscar' },
           { nombre: 'Mis solicitudes', icono: '📋', ruta: '/solicitud' },
+          { nombre: 'Buscar servicios', icono: '🔎', ruta: '/servicios' },
+          { nombre: 'Mis solicitudes', icono: '📋', ruta: '/solicitudes' },
           { nombre: 'Mensajes', icono: '💬', ruta: '/mensajes' },
           { nombre: 'Pagos', icono: '💳', ruta: '/pagos' },
           { nombre: 'Asistente IA', icono: '🤖', ruta: '/asistente' }

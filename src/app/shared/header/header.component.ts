@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { SesionService } from '../../services/sesion.service';
 import { NotificacionService } from '../../services/notificacion.service';
 import { Notificacion } from '../../interfaces/notificacion';
+import { Component, inject } from '@angular/core';
+import { SesionService } from '../../services/sesion.service';
 
 @Component({
   selector: 'app-header',
@@ -15,6 +17,13 @@ export class HeaderComponent implements OnInit {
 
   private sesion = inject(SesionService);
   private notificacionService = inject(NotificacionService);
+  imports: [],
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.css'
+})
+export class HeaderComponent {
+
+  private sesion = inject(SesionService);
 
   nombre = this.sesion.obtenerNombre();
   rol = this.sesion.obtenerRol();

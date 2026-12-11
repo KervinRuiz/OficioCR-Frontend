@@ -11,6 +11,9 @@ interface TokenPayload {
 }
 
 @Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class SesionService {
 
   private obtenerPayload(): TokenPayload | null {
@@ -22,6 +25,12 @@ export class SesionService {
       const payload = JSON.parse(
         atob(token.split('.')[1])
       ) as TokenPayload;
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1])) as TokenPayload;
 
       if (payload.exp && payload.exp * 1000 <= Date.now()) {
         this.cerrarSesion();
@@ -46,6 +55,7 @@ export class SesionService {
   obtenerNombre(): string {
     const payload = this.obtenerPayload();
     return payload?.nombre ?? payload?.sub ?? 'Usuario';
+    return this.obtenerPayload()?.nombre ?? this.obtenerPayload()?.sub ?? 'Usuario';
   }
 
   obtenerCorreo(): string {
