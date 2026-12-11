@@ -1,4 +1,3 @@
-<!doctype html>
 <header class="header">
   <div class="header-left">
     <h2>Oficio<span>CR</span></h2>
@@ -6,6 +5,15 @@
   </div>
 
   <div class="header-right">
+
+    <button
+      type="button"
+      class="theme-btn"
+      (click)="alternarTema()"
+      [attr.aria-label]="oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+      [title]="oscuro ? 'Modo claro' : 'Modo oscuro'">
+      {{ oscuro ? '☀️' : '🌙' }}
+    </button>
 
     <div class="notification-container">
       <button
@@ -58,7 +66,9 @@
             [class.unread]="!notificacion.leida"
             (click)="marcarComoLeida(notificacion)">
 
-            <span class="notification-type">🔔 {{ notificacion.tipo }}</span>
+            <span class="notification-type">
+              🔔 {{ notificacion.tipo }}
+            </span>
 
             <span class="notification-content">
               {{ notificacion.contenido }}
@@ -69,7 +79,9 @@
             </span>
 
             <span class="notification-status">
-              {{ notificacion.leida ? 'Leída' : 'Sin leer · Pulsa para marcar como leída' }}
+              {{ notificacion.leida
+                ? 'Leída'
+                : 'Sin leer · Pulsa para marcar como leída' }}
             </span>
 
           </button>
@@ -80,13 +92,6 @@
     <div class="user-info">
       <div class="avatar">{{ inicial }}</div>
 
-    <button class="notification-btn" aria-label="Notificaciones">
-      🔔
-      <span class="notification-dot"></span>
-    </button>
-
-    <div class="user-info">
-      <div class="avatar">{{ inicial }}</div>
       <div class="user-details">
         <strong>{{ nombre }}</strong>
         <span>{{ rolNombre }}</span>

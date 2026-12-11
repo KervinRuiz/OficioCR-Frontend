@@ -29,7 +29,7 @@ export class SidebarComponent {
     switch (this.rol) {
       case '1':
         return [
-          { nombre: 'Inicio', icono: '🏠', ruta: '/admin' },
+          { nombre: 'Inicio', icono: '🏠', ruta: '/cliente' },
           { nombre: 'Categorías', icono: '📁', ruta: '/categorias' },
           { nombre: 'Servicios', icono: '🛠️', ruta: '/buscar' },
           { nombre: 'Mis solicitudes', icono: '📁', ruta: '/solicitudCliente'},
@@ -39,8 +39,6 @@ export class SidebarComponent {
       case '2':
         return [
           { nombre: 'Inicio', icono: '🏠', ruta: '/trabajador' },
-          { nombre: 'Mis servicios', icono: '🛠️', ruta: '/buscar' },
-          { nombre: 'Solicitudes', icono: '📋', ruta: '/solicitud' },
           { nombre: 'Mis servicios', icono: '🛠️', ruta: '/servicios' },
           { nombre: 'Solicitudes', icono: '📋', ruta: '/solicitudes' },
           { nombre: 'Mensajes', icono: '💬', ruta: '/mensajes' }
@@ -48,12 +46,9 @@ export class SidebarComponent {
 
       case '3':
         return [
-          { nombre: 'Inicio', icono: '🏠', ruta: '/cliente' },
-          { nombre: 'Buscar servicios', icono: '🔎', ruta: '/buscar' },
-          { nombre: 'Mis solicitudes', icono: '📋', ruta: '/solicitud' },
+          { nombre: 'Inicio', icono: '🏠', ruta: '/admin' },
           { nombre: 'Buscar servicios', icono: '🔎', ruta: '/servicios' },
           { nombre: 'Mis solicitudes', icono: '📋', ruta: '/solicitudes' },
-          { nombre: 'Mensajes', icono: '💬', ruta: '/mensajes' },
           { nombre: 'Pagos', icono: '💳', ruta: '/pagos' },
           { nombre: 'Asistente IA', icono: '🤖', ruta: '/asistente' }
         ];

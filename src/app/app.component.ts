@@ -1,5 +1,5 @@
+
 import { Component, inject, signal, OnInit } from '@angular/core';
-import { Component, signal } from '@angular/core';
 import {
   NavigationEnd,
   Router,
@@ -12,38 +12,50 @@ import { filter, forkJoin } from 'rxjs';
 import { SesionService } from './services/sesion.service';
 import { NotificacionService } from './services/notificacion.service';
 import { Notificacion } from './interfaces/notificacion';
-import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [
+    CommonModule,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive
+  ],
   template: `
     @if (mostrarNavbar()) {
       <header class="top">
-        <a routerLink="/" class="logo" aria-label="OficioCR, inicio">
+
+        <a
+          [routerLink]="obtenerRutaDashboard()"
+          class="logo"
+          aria-label="OficioCR, inicio">
           Oficio<span>CR</span>
         </a>
 
         <nav aria-label="Principal">
           @for (l of links; track l.ruta) {
             <a
-              [routerLink]="l.ruta"
+              [routerLink]="l.texto === 'Inicio' ? obtenerRutaDashboard() : l.ruta"
               routerLinkActive="on"
-              [routerLinkActiveOptions]="{ exact: l.ruta === '/' }">
+              [routerLinkActiveOptions]="{ exact: l.texto === 'Inicio' }">
               {{ l.texto }}
             </a>
           }
         </nav>
 
         <div class="header-actions">
+
           <div class="notification-container">
+
             <button
+              type="button"
               class="icon notification-btn"
               (click)="alternarNotificaciones()"
               aria-label="Notificaciones">
+
               🔔
+
               @if (cantidadNoLeidas() > 0) {
                 <span class="notification-count">
                   {{ cantidadNoLeidas() > 99 ? '99+' : cantidadNoLeidas() }}
@@ -53,11 +65,13 @@ import { filter } from 'rxjs';
 
             @if (mostrarNotificaciones()) {
               <div class="notification-panel">
+
                 <div class="notification-heading">
                   <strong>Notificaciones</strong>
 
                   @if (cantidadNoLeidas() > 0) {
                     <button
+                      type="button"
                       class="mark-all"
                       (click)="marcarTodasComoLeidas()">
                       Marcar todas como leídas
@@ -71,38 +85,48 @@ import { filter } from 'rxjs';
                   <p class="empty">No tienes notificaciones.</p>
                 } @else {
                   <div class="notification-list">
+
                     @for (n of notificaciones(); track n.id) {
                       <button
+                        type="button"
                         class="notification-item"
                         [class.unread]="!n.leida"
                         (click)="marcarComoLeida(n)">
+
                         <strong>{{ n.tipo }}</strong>
                         <span>{{ n.contenido }}</span>
+
                         <small>
                           {{ n.creadoEn | date:'dd/MM/yyyy HH:mm' }}
                         </small>
-                        <small>{{ n.leida ? 'Leída' : 'Sin leer · Pulsa para marcar como leída' }}</small>
+
+                        <small>
+                          {{ n.leida ? 'Leída' : 'Sin leer · Pulsa para marcar como leída' }}
+                        </small>
+
                       </button>
                     }
+
                   </div>
                 }
+
               </div>
             }
+
           </div>
 
           <button
+            type="button"
             class="icon theme-btn"
             (click)="alternar()"
             [attr.aria-label]="oscuro() ? 'Usar modo claro' : 'Usar modo oscuro'">
+
             {{ oscuro() ? '☀' : '☾' }}
+
           </button>
+
         </div>
-        <button
-          class="icon"
-          (click)="alternar()"
-          [attr.aria-label]="oscuro() ? 'Usar modo claro' : 'Usar modo oscuro'">
-          {{ oscuro() ? '☀' : '☾' }}
-        </button>
+
       </header>
     }
 
@@ -122,9 +146,6 @@ import { filter } from 'rxjs';
       position: sticky;
       top: 0;
       z-index: 100;
-      padding: 16px 5%;
-      background: white;
-      border-bottom: 1px solid #e5e7eb;
     }
 
     .logo {
@@ -135,7 +156,9 @@ import { filter } from 'rxjs';
       white-space: nowrap;
     }
 
-    .logo span { color: var(--secondary); }
+    .logo span {
+      color: var(--secondary);
+    }
 
     nav {
       display: flex;
@@ -152,6 +175,12 @@ import { filter } from 'rxjs';
       white-space: nowrap;
       padding: 8px 12px;
       border-radius: 9px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      background: var(--surface);
     }
 
     nav a.on {
@@ -176,11 +205,20 @@ import { filter } from 'rxjs';
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: background 0.2s;
     }
 
-    .notification-container { position: relative; }
+    .icon:hover {
+      background: var(--surface);
+    }
 
-    .notification-btn { position: relative; }
+    .notification-container {
+      position: relative;
+    }
+
+    .notification-btn {
+      position: relative;
+    }
 
     .notification-count {
       position: absolute;
@@ -211,7 +249,7 @@ import { filter } from 'rxjs';
       color: var(--text);
       border: 1px solid var(--line);
       border-radius: 12px;
-      box-shadow: 0 8px 25px rgba(0,0,0,.18);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
       z-index: 200;
     }
 
@@ -230,6 +268,10 @@ import { filter } from 'rxjs';
       color: var(--link);
       cursor: pointer;
       font-size: 11px;
+    }
+
+    .mark-all:hover {
+      text-decoration: underline;
     }
 
     .empty {
@@ -272,7 +314,10 @@ import { filter } from 'rxjs';
     }
 
     @media (max-width: 700px) {
-      .top { flex-wrap: wrap; }
+      .top {
+        flex-wrap: wrap;
+      }
+
       nav {
         order: 3;
         width: 100%;
@@ -283,52 +328,20 @@ import { filter } from 'rxjs';
   `]
 })
 export class AppComponent implements OnInit {
+
   private sesion = inject(SesionService);
   private notificacionService = inject(NotificacionService);
 
   mostrarNavbar = signal(true);
   mostrarNotificaciones = signal(false);
+
   notificaciones = signal<Notificacion[]>([]);
   cantidadNoLeidas = signal(0);
   cargando = signal(false);
-      color: #0D47A1;
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: #FF9800;
-    }
-
-    nav {
-      display: flex;
-      gap: 24px;
-    }
-
-    nav a {
-      color: #475569;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    nav a.on {
-      color: #0D47A1;
-    }
-
-    .icon {
-      border: none;
-      background: transparent;
-      font-size: 22px;
-      cursor: pointer;
-    }
-  `]
-})
-export class AppComponent {
-  mostrarNavbar = signal(true);
 
   links = [
     { ruta: '/', texto: 'Inicio' },
     { ruta: '/buscar', texto: 'Buscar' },
-    { ruta: '/solicitud', texto: 'Mis solicitudes' },
     { ruta: '/mensajes', texto: 'Mensajes' },
     { ruta: '/pagos', texto: 'Pagos' },
     { ruta: '/asistente', texto: 'Asistente IA' }
@@ -337,6 +350,7 @@ export class AppComponent {
   oscuro = signal(localStorage.getItem('tema') === 'oscuro');
 
   constructor(private router: Router) {
+
     this.aplicar();
     this.actualizarNavbar(this.router.url);
 
@@ -346,12 +360,38 @@ export class AppComponent {
         this.actualizarNavbar(
           (event as NavigationEnd).urlAfterRedirects
         );
+
         this.mostrarNotificaciones.set(false);
+
+        this.oscuro.set(localStorage.getItem('tema') === 'oscuro');
+        this.aplicar();
       });
   }
 
   ngOnInit(): void {
     this.cargarNotificaciones();
+  }
+
+  obtenerRutaDashboard(): string {
+    const rol = this.sesion.obtenerRol()?.toLowerCase();
+
+    switch (rol) {
+      case '1':
+      case 'cliente':
+        return '/cliente';
+
+      case '2':
+      case 'trabajador':
+        return '/trabajador';
+
+      case '3':
+      case 'admin':
+      case 'administrador':
+        return '/admin';
+
+      default:
+        return '/login';
+    }
   }
 
   cargarNotificaciones(): void {
@@ -385,6 +425,7 @@ export class AppComponent {
 
   alternarNotificaciones(): void {
     const mostrar = !this.mostrarNotificaciones();
+
     this.mostrarNotificaciones.set(mostrar);
 
     if (mostrar) {
@@ -396,19 +437,18 @@ export class AppComponent {
     if (notificacion.leida) return;
 
     this.notificacionService.marcarComoLeida(notificacion.id).subscribe({
-    next: () => {
-      this.notificaciones.update(lista =>
-        lista.filter(n => n.id !== notificacion.id)
-      );
+      next: () => {
+        this.notificaciones.update(lista =>
+          lista.filter(n => n.id !== notificacion.id)
+        );
 
-      this.actualizarContador();
-    },
-    error: (error: unknown) => {
-      console.error('Error al marcar como leída:', error);
-    }
-  });
-}
-
+        this.actualizarContador();
+      },
+      error: (error: unknown) => {
+        console.error('Error al marcar como leída:', error);
+      }
+    });
+  }
 
   marcarTodasComoLeidas(): void {
     const pendientes = this.notificaciones().filter(n => !n.leida);
@@ -431,13 +471,6 @@ export class AppComponent {
     });
   }
 
-
-  alternar(): void {
-    this.oscuro.update(valor => !valor);
-    localStorage.setItem('tema', this.oscuro() ? 'oscuro' : 'claro');
-      });
-  }
-
   alternar(): void {
     this.oscuro.update(valor => !valor);
 
@@ -457,6 +490,7 @@ export class AppComponent {
   private actualizarNavbar(url: string): void {
     const rutasSinNavbar = [
       '/login',
+      '/register',
       '/admin',
       '/trabajador',
       '/cliente'
@@ -468,5 +502,4 @@ export class AppComponent {
       )
     );
   }
-}
 }

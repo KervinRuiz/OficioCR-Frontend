@@ -1,29 +1,17 @@
 import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-register',
-  standalone: true,
-  imports: [],
-  templateUrl: './register.component.html',
-  styleUrl: './register.component.css'
-})
-export class RegisterComponent {
-
-
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
 @Component({
-  selector: 'app-registro',
+  selector: 'app-register',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css'
 })
-export class RegistroComponent {
+export class RegisterComponent {
 
   cargando = false;
   mensajeError = '';
@@ -59,8 +47,13 @@ export class RegistroComponent {
     const correo = this.formulario.correo.trim();
     const telefono = this.formulario.telefono.trim();
 
-    if (!nombre || !correo || !telefono || !this.formulario.password) {
+    if (!nombre || !correo || !telefono || !this.formulario.password || !this.formulario.confirmarPassword) {
       this.mensajeError = 'Completa todos los campos.';
+      return;
+    }
+
+    if (!correo.includes('@')) {
+      this.mensajeError = 'Ingresa un correo electrónico válido.';
       return;
     }
 

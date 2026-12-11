@@ -1,5 +1,6 @@
+
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ElementRef, ViewChild, AfterViewChecked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { finalize } from 'rxjs';
@@ -21,10 +22,14 @@ interface Recomendacion {
   templateUrl: './asistente.component.html',
   styleUrl: './asistente.component.css'
 })
-export class AsistenteComponent implements OnInit {
+export class AsistenteComponent implements OnInit, AfterViewChecked {
 
   private http = inject(HttpClient);
   private sesion = inject(SesionService);
+
+  @ViewChild('chatMessages') chatMessages!: ElementRef<HTMLDivElement>;
+
+  private desplazamientoPendiente = false;
 
   private readonly url = 'http://localhost:8081/api/recomendaciones';
 
@@ -35,6 +40,14 @@ export class AsistenteComponent implements OnInit {
 
   ngOnInit(): void {
     this.cargarHistorial();
+  }
+
+  ngAfterViewChecked(): void {
+    if (this.desplazamientoPendiente && this.chatMessages) {
+      const elemento = this.chatMessages.nativeElement;
+      elemento.scrollTop = elemento.scrollHeight;
+      this.desplazamientoPendiente = false;
+    }
   }
 
   cargarHistorial(): void {
@@ -49,7 +62,13 @@ export class AsistenteComponent implements OnInit {
       `${this.url}/usuario/${usuarioId}`
     ).subscribe({
       next: (datos) => {
-        this.recomendaciones = datos;
+        this.recomendaciones = datos.sort(
+          (a, b) =>
+            new Date(a.creadoEn).getTime() -
+            new Date(b.creadoEn).getTime()
+        );
+
+        this.desplazamientoPendiente = true;
       },
       error: (err) => {
         console.error('Error al cargar el historial:', err);
@@ -78,14 +97,19 @@ export class AsistenteComponent implements OnInit {
       usuarioId: usuarioId,
       consulta: texto
     }).pipe(
-      finalize(() => this.cargando = false)
+      finalize(() => {
+        this.cargando = false;
+        this.desplazamientoPendiente = true;
+      })
     ).subscribe({
       next: (respuesta) => {
         this.recomendaciones = [
-          respuesta,
-          ...this.recomendaciones
+          ...this.recomendaciones,
+          respuesta
         ];
+
         this.consulta = '';
+        this.desplazamientoPendiente = true;
       },
       error: (err) => {
         console.error('Error al consultar la IA:', err);

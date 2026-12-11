@@ -1,4 +1,4 @@
-<!doctype html>
+
 <div class="dashboard-layout">
   <app-sidebar></app-sidebar>
 
@@ -6,16 +6,19 @@
     <app-header></app-header>
 
     <main class="dashboard-page">
+
       <section class="welcome">
         <div>
           <span class="welcome-label">PANEL DE TRABAJADOR</span>
           <h1>¡Bienvenido, {{ nombre }}!</h1>
           <p>Gestiona tus servicios y mantente al día con tus solicitudes.</p>
         </div>
+
         <div class="welcome-icon">🛠️</div>
       </section>
 
       <section class="stats-grid">
+
         <article class="stat-card">
           <span class="stat-icon">🔧</span>
           <p>Mis servicios</p>
@@ -33,20 +36,21 @@
           <p>Calificación</p>
           <h2>{{ calificacion }}</h2>
         </article>
+
       </section>
 
       <section class="content-section">
         <h2>Accesos rápidos</h2>
 
         <div class="actions-grid">
-          <a routerLink="/buscar" class="action-card">
+
           <a routerLink="/servicios" class="action-card">
             <span>🛠️</span>
             <h3>Servicios</h3>
-            <p>Consulta los servicios disponibles.</p>
+            <p>Administra los servicios que ofreces.</p>
           </a>
 
-          <a routerLink="/solicitud" class="action-card">
+          <a routerLink="/solicitudes" class="action-card">
             <span>📋</span>
             <h3>Solicitudes</h3>
             <p>Revisa las solicitudes de tus clientes.</p>
@@ -57,8 +61,10 @@
             <h3>Mensajes</h3>
             <p>Comunícate con tus clientes.</p>
           </a>
+
         </div>
       </section>
+
     </main>
   </div>
 </div>

@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
+
 import { CategoriasComponent } from './categorias/categorias.component';
 import { LoginComponent } from './login/login.component';
 import { authGuard } from './core/auth.guard';
-import { AsistenteComponent } from './asistente/asistente.component';
-import { RegistroComponent } from './register/register.component';
 import { ServiciosComponent } from './trabajador/servicios/servicios.component';
 import { SolicitudesComponent } from './trabajador/solicitudes/solicitudes.component';
 import { SolicitudesClienteComponent } from './cliente/solicitudes/SolicitudesCliente.component';
+import { RegisterComponent } from './register/register.component';
 
 export const routes: Routes = [
   {
@@ -19,6 +19,10 @@ export const routes: Routes = [
     component: LoginComponent
   },
   {
+    path: 'registro',
+    component: RegisterComponent
+  },
+  {
     path: 'admin',
     canActivate: [authGuard],
     loadComponent: () =>
@@ -26,13 +30,8 @@ export const routes: Routes = [
         .then(m => m.AdminDashboardComponent)
   },
   {
-  path: 'asistente',
-  component: AsistenteComponent
-  },
-  {
     path: 'trabajador',
     canActivate: [authGuard],
-    path: 'trabajador',
     loadComponent: () =>
       import('./dashboards/trabajador/trabajador-dashboard/trabajador-dashboard.component')
         .then(m => m.TrabajadorDashboardComponent)
@@ -48,6 +47,21 @@ export const routes: Routes = [
     path: 'categorias',
     canActivate: [authGuard],
     component: CategoriasComponent
+  },
+  {
+    path: 'servicios',
+    canActivate: [authGuard],
+    component: ServiciosComponent
+  },
+  {
+    path: 'solicitudes',
+    canActivate: [authGuard],
+    component: SolicitudesComponent
+  },
+  {
+    path: 'solicitudCliente',
+    canActivate: [authGuard],
+    component: SolicitudesClienteComponent
   },
   {
     path: 'buscar',
@@ -92,55 +106,12 @@ export const routes: Routes = [
   {
     path: 'asistente',
     canActivate: [authGuard],
-    title: 'Asistente IA · OficioCR',
     loadComponent: () =>
-      import('./pages/asistente.component')
+      import('./asistente/asistente.component')
         .then(m => m.AsistenteComponent)
-    component: CategoriasComponent
-  },
-  {
-    path: 'trabajador/:id',
-    title: 'Perfil · OficioCR',
-    loadComponent: () =>
-      import('./pages/trabajador.component').then(m => m.TrabajadorComponent)
-  },
-  {
-    path: 'mensajes',
-    title: 'Mensajes · OficioCR',
-    loadComponent: () =>
-      import('./pages/mensajes.component').then(m => m.MensajesComponent)
-  },
-  {
-    path: 'pagos',
-    title: 'Pagos · OficioCR',
-    loadComponent: () =>
-      import('./pages/pagos.component').then(m => m.PagosComponent)
-  },
-  {
-    path: 'asistente',
-    title: 'Asistente IA · OficioCR',
-    loadComponent: () =>
-      import('./pages/asistente.component').then(m => m.AsistenteComponent)
-  },
-  {
-    path: 'registro',
-    component: RegistroComponent
-  },
-  {
-    path: 'servicios',
-    component: ServiciosComponent
-  },
-  {
-    path: 'solicitudes',
-    component: SolicitudesComponent
-  },
-  {
-    path: 'solicitudCliente',
-    component: SolicitudesClienteComponent
   },
   {
     path: '**',
     redirectTo: 'login'
   }
-];
 ];
