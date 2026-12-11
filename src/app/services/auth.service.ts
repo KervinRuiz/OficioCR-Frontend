@@ -1,3 +1,4 @@
+import {Injectable} from '@angular/core';
 import { Injectable } from '@angular/core';
 import { LoginRequest } from '../interfaces/login-request';
 import { LoginResponse } from '../interfaces/LoginResponse';
@@ -15,7 +16,7 @@ export class AuthService {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(datos)
-        });
+        });    
 
         if (!respuesta.ok) {
             throw new Error(String(respuesta.status));
@@ -24,6 +25,9 @@ export class AuthService {
     }
 
     async registrar(datos: {
+        correo: string;
+        password: string;
+    }): Promise<void>{
         nombre: string;
         correo: string;
         telefono: string;
@@ -39,6 +43,8 @@ export class AuthService {
             },
             body: JSON.stringify(datos)
         });
+        if(!respuesta.ok) {
+            throw new Error(String(respuesta.status));
 
         if (!respuesta.ok) {
             const error = await respuesta.text();

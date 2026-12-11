@@ -44,6 +44,8 @@ export class LoginComponent {
 
       sessionStorage.setItem('access_token', respuesta.access_token);
 
+      sessionStorage.setItem('access_token', respuesta.access_token);
+
       const payload = JSON.parse(atob(respuesta.access_token.split('.')[1]));
       const rol = payload.rol;
 
