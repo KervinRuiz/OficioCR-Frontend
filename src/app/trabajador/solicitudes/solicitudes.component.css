@@ -1,8 +1,10 @@
+
 .solicitudes-container {
   padding: 30px;
-  background: #f8fafc;
+  background: var(--bg);
   min-height: 100vh;
-  color: #263238;
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
 }
 
 .page-header {
@@ -14,25 +16,25 @@
 }
 
 .section-label {
-  color: #ff9800;
+  color: var(--secondary);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
 
 .page-header h1 {
-  color: #0d47a1;
+  color: var(--primary);
   font-size: 30px;
   margin: 8px 0;
 }
 
 .page-header p {
-  color: #718096;
+  color: var(--muted);
   margin: 0;
 }
 
 .total-solicitudes {
-  background: #e3f2fd;
+  background: var(--surface);
   padding: 15px 25px;
   border-radius: 12px;
   display: flex;
@@ -43,11 +45,11 @@
 .total-solicitudes span {
   font-size: 27px;
   font-weight: 800;
-  color: #0d47a1;
+  color: var(--primary);
 }
 
 .total-solicitudes small {
-  color: #64748b;
+  color: var(--muted);
 }
 
 .filtros {
@@ -61,16 +63,16 @@
 .filtros label {
   font-size: 13px;
   font-weight: 700;
-  color: #475569;
+  color: var(--text);
 }
 
 .filtros select {
   padding: 12px;
-  border: 1px solid #dbe3ed;
+  border: 1px solid var(--line);
   border-radius: 9px;
-  background: white;
+  background: var(--card);
   outline: none;
-  color: #263238;
+  color: var(--text);
 }
 
 .solicitudes-grid {
@@ -80,17 +82,18 @@
 }
 
 .solicitud-card {
-  background: white;
-  border: 1px solid #e5eaf1;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .solicitud-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+  box-shadow: var(--shadow);
 }
 
 .card-header {
@@ -98,13 +101,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 17px;
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 1px solid var(--line);
 }
 
 .solicitud-id {
   font-size: 13px;
   font-weight: 700;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .estado {
@@ -150,13 +153,13 @@
 }
 
 .card-body h3 {
-  color: #0d47a1;
+  color: var(--primary);
   font-size: 18px;
   margin: 0 0 12px;
 }
 
 .descripcion {
-  color: #64748b;
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
   min-height: 42px;
@@ -182,13 +185,13 @@
 
 .info-item small,
 .detail-item small {
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 11px;
 }
 
 .info-item strong {
   font-size: 13px;
-  color: #334155;
+  color: var(--text);
 }
 
 .card-actions {
@@ -196,7 +199,7 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 15px 20px;
-  border-top: 1px solid #edf0f5;
+  border-top: 1px solid var(--line);
 }
 
 .card-actions button,
@@ -211,12 +214,12 @@
 }
 
 .btn-details {
-  background: #e3f2fd;
-  color: #0d47a1;
+  background: var(--surface);
+  color: var(--primary);
 }
 
 .btn-accept {
-  background: #0d47a1;
+  background: var(--primary);
   color: white;
 }
 
@@ -244,8 +247,9 @@
 .empty-state {
   text-align: center;
   padding: 65px 20px;
-  background: white;
-  border: 1px dashed #cbd5e1;
+  background: var(--card);
+  color: var(--text);
+  border: 1px dashed var(--line);
   border-radius: 14px;
 }
 
@@ -255,19 +259,19 @@
 }
 
 .empty-state h3 {
-  color: #0d47a1;
+  color: var(--primary);
   margin-bottom: 8px;
 }
 
 .empty-state p {
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 14px;
 }
 
 .loading {
   text-align: center;
   padding: 40px;
-  color: #0d47a1;
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -300,13 +304,16 @@
 }
 
 .modal {
-  background: white;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
   width: 100%;
   max-width: 520px;
   border-radius: 15px;
   overflow: hidden;
   max-height: 90vh;
   overflow-y: auto;
+  box-shadow: var(--shadow);
 }
 
 .modal-header {
@@ -314,22 +321,22 @@
   justify-content: space-between;
   align-items: center;
   padding: 22px;
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 1px solid var(--line);
 }
 
 .modal-header h2 {
-  color: #0d47a1;
+  color: var(--primary);
   margin: 7px 0 0;
 }
 
 .close-button {
-  background: #f1f5f9;
+  background: var(--surface);
   border: none;
   width: 34px;
   height: 34px;
   border-radius: 50%;
   font-size: 23px;
-  color: #64748b;
+  color: var(--muted);
   cursor: pointer;
 }
 
@@ -348,7 +355,7 @@
 
 .detail-item strong,
 .detail-item p {
-  color: #334155;
+  color: var(--text);
   font-size: 14px;
   margin: 0;
   line-height: 1.5;
@@ -358,7 +365,7 @@
   display: flex;
   justify-content: flex-end;
   padding: 18px 22px;
-  border-top: 1px solid #edf0f5;
+  border-top: 1px solid var(--line);
 }
 
 @media (max-width: 650px) {

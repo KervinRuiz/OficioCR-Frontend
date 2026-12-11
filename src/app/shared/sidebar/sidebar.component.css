@@ -1,3 +1,4 @@
+
 :host {
   display: block;
   flex-shrink: 0;
@@ -6,12 +7,14 @@
 .sidebar {
   width: 255px;
   min-height: 100vh;
-  background: #FFFFFF;
-  border-right: 1px solid #E2E8F0;
+  background: var(--card);
+  border-right: 1px solid var(--line);
   padding: 25px 18px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .sidebar-brand {
@@ -19,24 +22,24 @@
 }
 
 .sidebar-brand h2 {
-  color: #0D47A1;
+  color: var(--primary);
   font-size: 25px;
   font-weight: 800;
   margin: 0;
 }
 
 .sidebar-brand h2 span {
-  color: #FF9800;
+  color: var(--secondary);
 }
 
 .sidebar-brand p {
-  color: #94A3B8;
+  color: var(--muted);
   font-size: 11px;
   margin: 5px 0 0;
 }
 
 .menu-title {
-  color: #94A3B8;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -56,10 +59,11 @@
   padding: 13px;
   border-radius: 9px;
   text-decoration: none;
-  color: #64748B;
+  color: var(--muted);
   font-size: 13px;
-  transition: 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
+
 .sidebar-menu {
   display: flex;
   flex-direction: column;
@@ -67,13 +71,13 @@
 }
 
 .menu a:hover {
-  background: #F1F7FE;
-  color: #0D47A1;
+  background: var(--surface);
+  color: var(--primary);
 }
 
 .menu a.active {
-  background: #E3F2FD;
-  color: #0D47A1;
+  background: var(--surface);
+  color: var(--primary);
   font-weight: 700;
 }
 
@@ -86,10 +90,12 @@
 }
 
 .help-card {
-  background: #FFF7ED;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 15px;
   margin-bottom: 20px;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .help-card > span {
@@ -98,27 +104,32 @@
 
 .help-card strong {
   display: block;
-  color: #9A3412;
+  color: var(--text);
   font-size: 12px;
   margin-top: 8px;
 }
 
 .help-card p {
-  color: #C2410C;
+  color: var(--muted);
   font-size: 11px;
   margin-bottom: 0;
 }
 
 .logout-btn {
   width: 100%;
-  border: none;
-  background: #FFF1F2;
-  color: #DC2626;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--bad);
   padding: 12px;
   border-radius: 9px;
   cursor: pointer;
   font-weight: 600;
   text-align: left;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.logout-btn:hover {
+  background: var(--card);
 }
 
 .logout-btn span {

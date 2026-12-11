@@ -1,5 +1,6 @@
+
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Conversacion {
@@ -19,5 +20,16 @@ export class ConversacionService {
 
   obtenerMisConversaciones(): Observable<Conversacion[]> {
     return this.http.get<Conversacion[]>(this.url);
+  }
+
+  iniciarConversacion(trabajadorId: number): Observable<Conversacion> {
+    const params = new HttpParams()
+      .set('trabajadorId', trabajadorId);
+
+    return this.http.post<Conversacion>(
+      this.url,
+      null,
+      { params }
+    );
   }
 }

@@ -1,10 +1,9 @@
+
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SesionService } from '../../services/sesion.service';
 import { NotificacionService } from '../../services/notificacion.service';
 import { Notificacion } from '../../interfaces/notificacion';
-import { Component, inject } from '@angular/core';
-import { SesionService } from '../../services/sesion.service';
 
 @Component({
   selector: 'app-header',
@@ -17,38 +16,19 @@ export class HeaderComponent implements OnInit {
 
   private sesion = inject(SesionService);
   private notificacionService = inject(NotificacionService);
-  imports: [],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
-})
-export class HeaderComponent {
-
-  private sesion = inject(SesionService);
 
   nombre = this.sesion.obtenerNombre();
   rol = this.sesion.obtenerRol();
+
+  oscuro = localStorage.getItem('tema') === 'oscuro';
 
   notificaciones: Notificacion[] = [];
   cantidadNoLeidas = 0;
   mostrarNotificaciones = false;
   cargandoNotificaciones = false;
 
-  private obtenerUsuarioId(): number | null {
-    const token = sessionStorage.getItem('access_token');
-
-    if (!token) return null;
-
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      const id = Number(payload.usuarioId);
-
-      return Number.isFinite(id) && id > 0 ? id : null;
-    } catch {
-      return null;
-    }
-  }
-
   ngOnInit(): void {
+    this.sincronizarTema();
     this.cargarNotificaciones();
   }
 
@@ -65,8 +45,24 @@ export class HeaderComponent {
     return this.nombre.charAt(0).toUpperCase();
   }
 
+  sincronizarTema(): void {
+    this.oscuro = document.documentElement.dataset['theme'] === 'dark';
+  }
+
+  alternarTema(): void {
+    this.oscuro = document.documentElement.dataset['theme'] !== 'dark';
+
+    localStorage.setItem(
+      'tema',
+      this.oscuro ? 'oscuro' : 'claro'
+    );
+
+    document.documentElement.dataset['theme'] =
+      this.oscuro ? 'dark' : 'light';
+  }
+
   cargarNotificaciones(): void {
-    const usuarioId = this.obtenerUsuarioId();
+    const usuarioId = this.sesion.obtenerUsuarioId();
 
     if (!usuarioId) {
       console.error('No se encontró el usuarioId en el token JWT.');
